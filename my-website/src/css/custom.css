@@ -1,0 +1,30 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* Chathai (ชาไทย) theme colors */
+:root {
+  --ifm-color-primary: #e07a2a;            /* Thai tea orange */
+  --ifm-color-primary-dark: #c96b23;
+  --ifm-color-primary-darker: #b25e1f;
+  --ifm-color-primary-darkest: #8c4918;
+  --ifm-color-primary-light: #ea8d4a;
+  --ifm-color-primary-lighter: #f1a76f;
+  --ifm-color-primary-lightest: #f7cba3;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(224, 122, 42, 0.08); /* subtle orange */
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #ffb366;            /* Lighter Thai tea for dark mode */
+  --ifm-color-primary-dark: #ff9933;
+  --ifm-color-primary-darker: #e07a2a;
+  --ifm-color-primary-darkest: #b25e1f;
+  --ifm-color-primary-light: #ffd1a3;
+  --ifm-color-primary-lighter: #ffe2c6;
+  --ifm-color-primary-lightest: #fff3e6;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 179, 102, 0.15);
+}
