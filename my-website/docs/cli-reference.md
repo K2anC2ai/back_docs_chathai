@@ -33,6 +33,8 @@ npx chathai generate [excelPath] [outputDir]
 ```bash
 npx chathai generate ./xlsxtemplate/chathai-templateV.1.0.0.xlsx ./cypress/e2e
 ```
+- `[excelPath]` : ไฟล์ Excel หรือโฟลเดอร์ template
+- `[outputDir]` : โฟลเดอร์สำหรับไฟล์ที่สร้าง
 
 ---
 
@@ -41,6 +43,7 @@ npx chathai generate ./xlsxtemplate/chathai-templateV.1.0.0.xlsx ./cypress/e2e
 ```bash
 npx chathai --output-dir [directory]
 ```
+ตั้งค่าโฟลเดอร์ output สำหรับไฟล์ที่ generate
 
 ---
 
@@ -49,6 +52,7 @@ npx chathai --output-dir [directory]
 ```bash
 npx chathai --validate [excelPath]
 ```
+ตรวจสอบว่าไฟล์ Excel มีคอลัมน์ที่จำเป็นครบหรือไม่
 
 ---
 
@@ -57,6 +61,7 @@ npx chathai --validate [excelPath]
 ```bash
 npx chathai --create-template [templateName.xlsx]
 ```
+สร้าง template Excel ใหม่ในโฟลเดอร์ `xlsxtemplate/`
 
 ---
 
@@ -65,6 +70,7 @@ npx chathai --create-template [templateName.xlsx]
 ```bash
 npx chathai --list-templates
 ```
+แสดงรายชื่อ template Excel ที่มีในโฟลเดอร์
 
 ---
 
@@ -73,6 +79,7 @@ npx chathai --list-templates
 ```bash
 npx chathai --template-dir [directory]
 ```
+ตั้งค่าโฟลเดอร์ template เริ่มต้น
 
 ---
 
@@ -81,6 +88,7 @@ npx chathai --template-dir [directory]
 ```bash
 npx chathai export-report
 ```
+สร้างรายงานผลการทดสอบในรูปแบบ HTML
 
 ---
 
@@ -89,6 +97,10 @@ npx chathai export-report
 ```bash
 npx chathai --version
 ```
+หรือ
+```bash
+npx chathai -v
+```
 
 ---
 
@@ -96,4 +108,8 @@ npx chathai --version
 
 ```bash
 npx chathai --help
+```
+หรือ
+```bash
+npx chathai -h
 ```

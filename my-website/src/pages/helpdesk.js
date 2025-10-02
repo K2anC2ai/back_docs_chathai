@@ -95,6 +95,87 @@ export default function HelpdeskDemo() {
           style={{ ...inputStyle }}
         />
       </section>
+      <section style={chathaiCard}>
+        <h2 style={{ color: 'var(--ifm-color-primary-dark)' }}>XLSX Template Example (แยกเป็นแต่ละเคส)</h2>
+
+        {/* 1) Create Ticket */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>1) Create Ticket</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace', marginBottom:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['Helpdesk','Create ticket basic','','','','visit','/helpdesk',''],
+            ['Helpdesk','Create ticket basic','','','','get','input[placeholder="Title"]',''],
+            ['Helpdesk','Create ticket basic','','','','type','Bug report','YES'],
+            ['Helpdesk','Create ticket basic','','','','get','textarea',''],
+            ['Helpdesk','Create ticket basic','','','','type','รายละเอียด','YES']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        {/* 2) Upload attachments */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>2) Upload Attachments</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace', marginBottom:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['Helpdesk','Upload attachments','แนบไฟล์หลายไฟล์','','','get','input[type="file"]',''],
+            ['Helpdesk','Upload attachments','','','','attachFile','error.pdf','YES'],
+            ['Helpdesk','Upload attachments','','','','attachFile','screen.jpg','YES']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        {/* 3) Switch role */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>3) Switch Role (user → staff)</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace', marginBottom:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['Helpdesk','Switch role','เปลี่ยนบทบาทเป็น staff','','','click','button:contains("สลับบทบาท")','']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        {/* 4) Chat message */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>4) Chat Message</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['Helpdesk','Chat message','ส่งข้อความใน chat','','','get','input[placeholder="ข้อความ"]',''],
+            ['Helpdesk','Chat message','','','','type','สวัสดีค่ะ','YES'],
+            ['Helpdesk','Chat message','','','','click','button:contains("ส่ง")','YES']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop: 8, color: '#666' }}>หมายเหตุ: แนวทางเลือก selector สามารถใช้ data-testid เพื่อความทนทานได้</div>
+      </section>
       <div style={{
         marginTop: 32,
         background: 'var(--ifm-color-primary)',

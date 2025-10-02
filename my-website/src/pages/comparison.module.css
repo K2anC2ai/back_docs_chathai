@@ -1,0 +1,378 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Prompt', sans-serif;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--ifm-color-primary);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--ifm-color-primary-dark);
+  margin-bottom: 0;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--ifm-color-primary-lightest);
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary-dark);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary-lightest);
+}
+
+.activeTab {
+  color: var(--ifm-color-primary);
+  border-bottom-color: var(--ifm-color-primary);
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Features Section */
+.comparisonTable {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: var(--ifm-color-primary);
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid #eee;
+}
+
+.tableRow:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.featureCol, .chathaiCol, .cypressCol {
+  padding: 1.5rem;
+  font-weight: 600;
+}
+
+.featureCell {
+  padding: 1.5rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary-dark);
+  border-right: 1px solid #eee;
+}
+
+.chathaiCell, .cypressCell {
+  padding: 1.5rem;
+  border-right: 1px solid #eee;
+}
+
+.chathaiCell:last-child, .cypressCell:last-child {
+  border-right: none;
+}
+
+.supportBadge {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.example {
+  color: #28a745;
+  font-style: italic;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.limitation {
+  color: #dc3545;
+  font-style: italic;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Scenarios Section */
+.scenarioTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.scenarioTab {
+  background: white;
+  border: 2px solid var(--ifm-color-primary-lightest);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary-dark);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.scenarioTab:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary-lightest);
+}
+
+.activeScenario {
+  background: var(--ifm-color-primary);
+  color: white;
+  border-color: var(--ifm-color-primary);
+}
+
+.scenarioContent {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.scenarioDescription {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.timeComparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.chathaiTime, .cypressTime {
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid;
+}
+
+.chathaiTime {
+  border-color: #28a745;
+  background: #f8fff9;
+}
+
+.cypressTime {
+  border-color: #dc3545;
+  background: #fff8f8;
+}
+
+.timeValue {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 1rem 0;
+}
+
+.chathaiTime .timeValue {
+  color: #28a745;
+}
+
+.cypressTime .timeValue {
+  color: #dc3545;
+}
+
+.chathaiTime h4, .cypressTime h4 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.chathaiTime ul, .cypressTime ul {
+  list-style: none;
+  padding: 0;
+}
+
+.chathaiTime li, .cypressTime li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.chathaiTime li:before {
+  content: "✅ ";
+  color: #28a745;
+}
+
+.cypressTime li:before {
+  content: "⚠️ ";
+  color: #dc3545;
+}
+
+/* Demo Section */
+.demoContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.demoCard {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.demoButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.demoButton {
+  background: var(--ifm-color-primary);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.demoButton:hover {
+  background: var(--ifm-color-primary-dark);
+  color: white;
+  text-decoration: none;
+}
+
+.templatePreview {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+  font-family: monospace;
+}
+
+.excelRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.excelCell {
+  background: white;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+}
+
+/* Conclusion */
+.conclusion {
+  background: var(--ifm-color-primary-lightest);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+.conclusionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.chathaiAdvantage, .cypressLimitation {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.chathaiAdvantage {
+  border-left: 4px solid #28a745;
+}
+
+.cypressLimitation {
+  border-left: 4px solid #dc3545;
+}
+
+.chathaiAdvantage h3, .cypressLimitation h3 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.chathaiAdvantage ul, .cypressLimitation ul {
+  list-style: none;
+  padding: 0;
+}
+
+.chathaiAdvantage li, .cypressLimitation li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.chathaiAdvantage li:before {
+  content: "✅ ";
+  color: #28a745;
+}
+
+.cypressLimitation li:before {
+  content: "⚠️ ";
+  color: #dc3545;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .tabs {
+    flex-direction: column;
+  }
+  
+  .tableHeader, .tableRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .timeComparison, .demoContainer, .conclusionGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .scenarioTabs {
+    flex-direction: column;
+  }
+}
+

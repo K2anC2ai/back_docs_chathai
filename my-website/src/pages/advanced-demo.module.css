@@ -1,0 +1,441 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Prompt', sans-serif;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--ifm-color-primary);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--ifm-color-primary-dark);
+  margin-bottom: 0;
+}
+
+.scenarioSelector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.scenarioButton {
+  background: white;
+  border: 2px solid var(--ifm-color-primary-lightest);
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.scenarioButton:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.activeScenario {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary-lightest);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.scenarioTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.scenarioDescription {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.complexityBadge {
+  background: var(--ifm-color-primary);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.demoContent {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.comparisonSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.chathaiSection, .cypressSection {
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid;
+}
+
+.chathaiSection {
+  border-color: #28a745;
+  background: #f8fff9;
+}
+
+.cypressSection {
+  border-color: #dc3545;
+  background: #fff8f8;
+}
+
+.approach {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.benefits h4, .limitations h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.benefits ul, .limitations ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.benefits li, .limitations li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.benefits li:before {
+  content: "✅ ";
+  color: #28a745;
+}
+
+.limitations li:before {
+  content: "⚠️ ";
+  color: #dc3545;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.toggleButton {
+  background: var(--ifm-color-primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.toggleButton:hover {
+  background: var(--ifm-color-primary-dark);
+}
+
+.excelTable {
+  background: #f8f9fa;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.excelHeader {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  background: var(--ifm-color-primary);
+  color: white;
+  font-weight: 700;
+}
+
+.excelHeaderCell {
+  padding: 0.75rem;
+  border-right: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.9rem;
+}
+
+.excelRow {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-bottom: 1px solid #ddd;
+}
+
+.excelRow:nth-child(even) {
+  background: white;
+}
+
+.excelCell {
+  padding: 0.75rem;
+  border-right: 1px solid #ddd;
+  font-size: 0.9rem;
+  font-family: monospace;
+}
+
+.codeBlock {
+  background: #2d3748;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.codeBlock pre {
+  margin: 0;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.liveDemoSection {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--ifm-color-primary-lightest);
+}
+
+.demoControls {
+  margin-bottom: 2rem;
+}
+
+.runButton {
+  background: var(--ifm-color-primary);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.runButton:hover:not(:disabled) {
+  background: var(--ifm-color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.runButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.demoResults {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.testData, .testSteps {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.dataList {
+  margin-top: 1rem;
+}
+
+.dataItem {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: white;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.currentStep {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary-lightest);
+  animation: pulse 1s infinite;
+}
+
+.completedStep {
+  border-color: #28a745;
+  background: #f8fff9;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.stepsList {
+  margin-top: 1rem;
+}
+
+.step {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.conclusion {
+  background: var(--ifm-color-primary-lightest);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.conclusionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Sandbox */
+.sandboxSection {
+  margin-top: 2rem;
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.sandboxControls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.sandboxBtn {
+  background: var(--ifm-color-primary-lightest);
+  color: var(--ifm-color-primary-dark);
+  border: 1px solid var(--ifm-color-primary-light);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sandboxBtnActive {
+  background: var(--ifm-color-primary);
+  color: white;
+  border-color: var(--ifm-color-primary);
+}
+
+.openNewTab {
+  margin-left: auto;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.iframeWrap {
+  position: relative;
+  width: 100%;
+  padding-top: 62.5%; /* 16:10 */
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sandboxIframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+}
+
+.sandboxHint {
+  margin-top: 0.75rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.chathaiAdvantage, .cypressLimitation {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.chathaiAdvantage {
+  border-left: 4px solid #28a745;
+}
+
+.cypressLimitation {
+  border-left: 4px solid #dc3545;
+}
+
+.timeComparison {
+  margin-top: 1rem;
+}
+
+.timeItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.timeLabel {
+  font-weight: 600;
+}
+
+.timeValue {
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+}
+
+.cypressLimitation .timeValue {
+  color: #dc3545;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .scenarioSelector {
+    grid-template-columns: 1fr;
+  }
+  
+  .comparisonSection, .demoResults, .conclusionGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .excelHeader, .excelRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .excelHeaderCell, .excelCell {
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
+

@@ -74,6 +74,68 @@ export default function AccountDemo() {
       }}>
         Chathai เด่น: Multi-lang/RTL, role gating, stateful flows
       </div>
+      <section style={chathaiCard}>
+        <h2 style={{ color: 'var(--ifm-color-primary-dark)' }}>XLSX Template Example (แยกเป็นแต่ละเคส)</h2>
+        {/* 1) Login & 2FA */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>1) Login & 2FA</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace', marginBottom:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['Account','Login success','','','','visit','/account',''],
+            ['Account','Login success','','','','get','input[placeholder="Email"]',''],
+            ['Account','Login success','','','','type','user@chathai.dev','YES'],
+            ['Account','Login success','','','','get','input[placeholder="Password"]',''],
+            ['Account','Login success','','','','type','pass123','YES'],
+            ['Account','Login success','','','','click','button:contains("Login")','YES'],
+            ['Account','2FA mock','แสดงรหัส 2FA','','','click','button:contains("2FA mock")','']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        {/* 2) Multi-language & RTL */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>2) Multi-language & RTL</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace', marginBottom:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['Account','Switch language','','','','get','select',''],
+            ['Account','Switch language','','','','select','de','YES'],
+            ['Account','Toggle RTL','','','','click','button:contains("Switch RTL")','']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        {/* 3) Role-based */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>3) Role-based</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['Account','Switch role to admin','','','','click','button:contains("Switch Role")','']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 8, color: '#666' }}>หมายเหตุ: ตัวอย่างนี้ครอบคลุม login, 2FA, multi-language/RTL และสลับ role</div>
+      </section>
     </main>
   );
 }

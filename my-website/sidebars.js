@@ -39,6 +39,8 @@ module.exports = {
     'cli-reference',
     'excel-template',
     'advanced-guide',
+    'faq',
+    'tutorial' // เพิ่มบรรทัดนี้
   ],
 };
 

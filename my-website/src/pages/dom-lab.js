@@ -80,6 +80,62 @@ export default function DomLabDemo() {
       }}>
         Chathai เด่น: Selector strategy, data-testid mapping, fallback
       </div>
+      <section style={chathaiCard}>
+        <h2 style={{ color: 'var(--ifm-color-primary-dark)' }}>XLSX Template Example (แยกเป็นแต่ละเคส)</h2>
+
+        {/* 1) Dynamic ID with data-testid fallback */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>1) Dynamic ID (ใช้ data-testid)</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace', marginBottom:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['DOM Lab','Dynamic element select','ใช้ data-testid แทน id ที่สุ่ม','','','get','[data-testid="dyn"]','']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        {/* 2) Shadow DOM / iFrame */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>2) Shadow DOM & iFrame</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace', marginBottom:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['DOM Lab','iFrame button click','เข้าถึงปุ่มใน iFrame ด้วย within','','','get','iframe:contains("Mock iFrame")',''],
+            ['DOM Lab','iFrame button click','','','','within','button:contains("iFrame Button")',''],
+            ['DOM Lab','iFrame button click','','','','click','', 'YES']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+
+        {/* 3) Virtual List */}
+        <h3 style={{ color: 'var(--ifm-color-primary)' }}>3) Virtual List</h3>
+        <div style={{ background:'#f8f9fa', border:'1px solid #ddd', borderRadius:8, overflow:'hidden', fontFamily:'monospace' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', background:'var(--ifm-color-primary)', color:'#fff', fontWeight:700 }}>
+            {['TestScenario(des)','Test case(IT)','Describe','only','hook','command','value/target','chaining?'].map((h,i)=>(
+              <div key={i} style={{ padding:'8px 10px', borderRight:'1px solid rgba(255,255,255,.2)' }}>{h}</div>
+            ))}
+          </div>
+          {[
+            ['DOM Lab','Virtual list scroll','ตรวจเลื่อนและมองเห็นรายการท้ายๆ','','','scrollTo','bottom','']
+          ].map((row,ri)=> (
+            <div key={ri} style={{ display:'grid', gridTemplateColumns:'repeat(8, 1fr)', borderTop:'1px solid #eee', background: ri%2? '#fff':'#fbfbfb' }}>
+              {row.map((c,ci)=> (<div key={ci} style={{ padding:'8px 10px', borderRight:'1px solid #eee' }}>{c}</div>))}
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
