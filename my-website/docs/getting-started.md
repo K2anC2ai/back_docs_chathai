@@ -1,104 +1,111 @@
 # Getting Started
 
-## 1. ติดตั้ง Chathai
+## 1. Install Chathai
 
-ติดตั้งผ่าน npm:
+Install via npm:
 ```bash
 npm install chathai --save-dev
 ```
-หรือใช้ npx ได้ทันทีโดยไม่ต้องติดตั้ง:
+Or use npx without installing:
 ```bash
 npx chathai --help
 ```
 
 ---
 
-## 2. เปิด Chathai UI (สำหรับคนไม่ถนัด command line)
+## 2. Open Chathai UI (for non-command-line users)
 
 ```bash
 npx chathai install-ui
 npx chathai open-ui
 ```
-Chathai UI จะช่วยให้คุณสร้างและแก้ไข test case ใน Excel ได้ง่ายขึ้น
+Chathai UI helps you create and edit test cases in Excel easily.
 
 ---
 
-## 3. โครงสร้างไฟล์ Excel Template
+## 3. Excel Template Structure
 
-Chathai ใช้ไฟล์ Excel (.xlsx) เป็นตัวกำหนด test case  
-**ตัวอย่างโครงสร้างคอลัมน์ที่จำเป็น:**
+Chathai uses an Excel (.xlsx) file to define test cases.  
+**Example of required columns:**
 
 | TestScenario(des) | Test case(IT) | Describe | only | hook | command | value/target | chaining? |
 |-------------------|---------------|----------|------|------|---------|--------------|-----------|
-| Simple Todo App   | Loads the app and adds a todo | เข้าเว็บก่อนทุกเทสใน form test |      |      | visit   | http://localhost:3000 |           |
-| Simple Todo App   | Loads the app and adds a todo | เข้าเว็บก่อนทุกเทสใน form test |      |      | get     | input[name="task"]    |           |
-| Simple Todo App   | Loads the app and adds a todo | เข้าเว็บก่อนทุกเทสใน form test | skip |      | type    | Learn Cypress         |           |
-| Simple Todo App   | Loads the app and adds a todo | เข้าเว็บก่อนทุกเทสใน form test |      | before | get    | button[type="submit"] |           |
-| Simple Todo App   | Loads the app and adds a todo | เข้าเว็บก่อนทุกเทสใน form test |      |      | click   |                      |           |
-| Simple Todo App   | Loads the app and adds a todo | เข้าเว็บก่อนทุกเทสใน form test |      |      | contains| Learn Cypress         |           |
+| Simple Todo App   | Loads the app and adds a todo | Open the site before each test in the suite |      |      | visit   | http://localhost:3000 |           |
+| Simple Todo App   | Loads the app and adds a todo | Open the site before each test in the suite |      |      | get     | input[name="task"]    |           |
+| Simple Todo App   | Loads the app and adds a todo | Open the site before each test in the suite | skip |      | type    | Learn Cypress         |           |
+| Simple Todo App   | Loads the app and adds a todo | Open the site before each test in the suite |      | before | get    | button[type="submit"] |           |
+| Simple Todo App   | Loads the app and adds a todo | Open the site before each test in the suite |      |      | click   |                      |           |
+| Simple Todo App   | Loads the app and adds a todo | Open the site before each test in the suite |      |      | contains| Learn Cypress         |           |
 
-### คำอธิบายแต่ละคอลัมน์
+### Column descriptions
 
-- **TestScenario(des):** ชื่อกลุ่ม test (describe)
-- **Test case(IT):** ชื่อ test case (it)
-- **Describe:** คำอธิบายกลุ่ม test (optional)
-- **only:** ใช้กับ Cypress.only (optional)
-- **hook:** ระบุ hook เช่น before, beforeEach (optional)
-- **command:** คำสั่ง Cypress เช่น visit, get, type, click, contains
-- **value/target:** ค่า/target ของคำสั่ง เช่น URL, selector, ข้อความ
-- **chaining?:** ใช้ chain command หรือไม่ (optional)
+- **TestScenario(des):** Test group name (describe)
+- **Test case(IT):** Test case name (it)
+- **Describe:** Test group description (optional)
+- **only:** Use with Cypress.only (optional)
+- **hook:** Specify hooks such as before, beforeEach (optional)
+- **command:** Cypress commands such as visit, get, type, click, contains
+- **value/target:** Command value/target such as URL, selector, text
+- **chaining?:** Whether to chain commands (optional)
 
 ---
 
-## 4. ตัวอย่าง test case ที่สมบูรณ์
+## 4. Complete example test case
 
 | TestScenario(des) | Test case(IT) | Describe | only | hook | command | value/target | chaining? |
 |-------------------|---------------|----------|------|------|---------|--------------|-----------|
-| Login             | User Login    | ทดสอบล็อกอิน |      | before | visit   | /login       |           |
-| Login             | User Login    | ทดสอบล็อกอิน |      |        | get     | #username    |           |
-| Login             | User Login    | ทดสอบล็อกอิน |      |        | type    | user1        | YES       |
-| Login             | User Login    | ทดสอบล็อกอิน |      |        | get     | #password    |           |
-| Login             | User Login    | ทดสอบล็อกอิน |      |        | type    | pass123      | YES       |
-| Login             | User Login    | ทดสอบล็อกอิน |      |        | click   | #submit      | YES       |
-| Login             | User Login    | ทดสอบล็อกอิน |      |        | should  | url,/home    | YES       |
+| Login             | User Login    | Login test |      | before | visit   | /login       |           |
+| Login             | User Login    | Login test |      |        | get     | #username    |           |
+| Login             | User Login    | Login test |      |        | type    | user1        | YES       |
+| Login             | User Login    | Login test |      |        | get     | #password    |           |
+| Login             | User Login    | Login test |      |        | type    | pass123      | YES       |
+| Login             | User Login    | Login test |      |        | click   | #submit      | YES       |
+| Login             | User Login    | Login test |      |        | should  | url,/home    | YES       |
 
 ---
 
-## 5. ขั้นตอนการใช้งาน
+## 5. Usage steps
 
-1. สร้าง test case ใน Excel ตามตัวอย่าง
+1. Create test cases in Excel as shown
 2. Generate Cypress script:
    ```bash
    npx chathai generate ./xlsxtemplate/chathai-templateV.1.0.0.xlsx ./cypress/e2e
    ```
-3. รัน Cypress:
+   Or open DDT mode (replace `{{field}}` from a fixture):
+   ```bash
+   npx chathai generate -ddt ecommerce_ddt
+   # If you don't specify a fixture name, the default ecommerce_ddt will be used
+   ```
+3. Run Cypress:
    ```bash
    npx cypress open
    ```
-4. สร้างรายงานผล:
+4. Export test report:
    ```bash
    npx chathai export-report
    ```
 
+> Note: After generation, if potential issues are found, the CLI will print a "Chathai warnings:" summary (e.g., placeholder without DDT, invalid contains format, etc.).
+
 ---
 
-## 6. ข้อควรรู้
+## 6. Good to know
 
-- สร้าง template ใหม่ได้ด้วย  
+- Create a new template with  
   ```bash
   npx chathai --create-template my-template.xlsx
   ```
-- ตรวจสอบ template ด้วย  
+- Validate a template with  
   ```bash
   npx chathai --validate my-template.xlsx
   ```
-- ดูคำสั่งทั้งหมดที่ [CLI Reference](cli-reference.md)
+- See all commands in the [CLI Reference](cli-reference.md)
 
 ---
 
-## 7. ไม่ต้องมีพื้นฐาน Cypress ก็ใช้ได้
+## 7. No Cypress background required
 
-- ไม่ต้องเขียน JavaScript
-- ไม่ต้องรู้ syntax Cypress
-- แค่เตรียม test case ใน Excel ตามตัวอย่าง
-- ใช้คำสั่งง่ายๆ ผ่าน CLI หรือ UI
+- No need to write JavaScript
+- No need to know Cypress syntax
+- Just prepare test cases in Excel as shown
+- Use simple commands via CLI or UI

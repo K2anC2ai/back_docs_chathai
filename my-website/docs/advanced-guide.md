@@ -2,38 +2,38 @@
 
 ## Batch Mode
 
-Chathai รองรับการ generate หลายไฟล์ Excel ในโฟลเดอร์เดียว
+Chathai supports generating multiple Excel files within a single folder.
 
 ```bash
 npx chathai generate ./xlsxtemplate ./output
 ```
-จะ generate ทุกไฟล์ `.xlsx` ในโฟลเดอร์ที่กำหนด
+This will generate Cypress tests for every `.xlsx` file in the specified folder.
 
 ---
 
 ## Custom Workflow
 
-- ตั้งค่า default template/output directory ด้วยคำสั่ง `--template-dir` และ `--output-dir`
-- Integrate กับ GitHub Actions, GitLab CI, Jenkins ได้  
-  ตัวอย่าง workflow:
+- Set default template/output directories using `--template-dir` and `--output-dir`.
+- Integrate with GitHub Actions, GitLab CI, or Jenkins.  
+  Example workflow:
   ```yaml
   - name: Generate Cypress tests
     run: npx chathai generate ./xlsxtemplate ./cypress/e2e
   - name: Run Cypress
     run: npx cypress run
   ```
-- สามารถ extend template ได้ตามต้องการ
+- You can extend templates as needed.
 
 ---
 
 ## Troubleshooting
 
-- **Error: Template format ไม่ถูกต้อง**  
-  → ตรวจสอบคอลัมน์ใน Excel ว่าครบถ้วนหรือไม่
-- **Error: ไม่พบไฟล์ Excel**  
-  → ตรวจสอบ path และชื่อไฟล์
-- **Error: สร้างไฟล์ไม่สำเร็จ**  
-  → ตรวจสอบ permission ของโฟลเดอร์ output
-- **ติดต่อ support:**  
-  - เปิด issue ที่ GitHub repository
-  - หรือดู FAQ ในเอกสารนี้
+- **Error: Invalid template format**  
+  → Verify that all required columns exist in the Excel file.
+- **Error: Excel file not found**  
+  → Check the path and filename.
+- **Error: Failed to create files**  
+  → Check the output folder permissions.
+- **Need support?**  
+  - Open an issue in the GitHub repository
+  - Or see the FAQ in this documentation

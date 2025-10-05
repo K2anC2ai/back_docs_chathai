@@ -22,13 +22,15 @@ const config = {
   // Set the production url of your site here
   url: 'https://docs.chathai.site',
   // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
+  // For GitHub pages deployment, it is '/<projectName>/'
   baseUrl: '/',
+  trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'K2anC2ai', // Your GitHub org/user name
-  projectName: 'Chathai_OnDev', // Your repo name.
+  projectName: 'doc-chathai', // Your repo name.
+  deploymentBranch: 'gh-pages',
 
   onBrokenLinks: 'throw',
 

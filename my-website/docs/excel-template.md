@@ -1,34 +1,46 @@
 # Excel Template Structure
 
-Chathai ใช้ Excel template ในการกำหนด test case  
-ดูตัวอย่าง template ได้ที่ `xlsxtemplate/chathai-templateV.1.0.0.xlsx`
+Chathai uses an Excel template to define test cases.  
+See the sample template at `xlsxtemplate/chathai-templateV.1.0.0.xlsx`.
+or download [example template](https://docs.google.com/spreadsheets/d/1_96vqEvw3X1hNufIG4d4PvY26fECr9Vk/edit?usp=sharing&ouid=100626387945254350992&rtpof=true&sd=true)  
 
-## คำอธิบายแต่ละคอลัมน์
+## Column descriptions
 
-- **TestScenario(des):** ชื่อกลุ่ม test (describe)
-- **Test case(IT):** ชื่อ test case (it)
-- **command:** คำสั่ง Cypress เช่น visit, get, type, click, contains
-- **value/target:** ค่า/target ของคำสั่ง เช่น URL, selector, ข้อความ
-- **hook:** ระบุ hook เช่น before, beforeEach (optional)
-- **chaining?:** ใช้ chain command หรือไม่ (optional)
-- **describe:** คำอธิบายกลุ่ม test (optional)
-- **only:** ใช้กับ Cypress.only (optional)
+- **TestScenario(des):** Test group name (describe)
+- **Test case(IT):** Test case name (it)
+- **command:** Cypress commands such as visit, get, type, click, contains
+- **value/target:** Command value/target such as URL, selector, text
+- **hook:** Hooks such as before, beforeEach (optional)
+- **chaining?:** Whether to chain commands (optional)
+- **describe:** Test group description (optional)
+- **only:** Use with Cypress.only (optional)
 
-## ตัวอย่าง test case ที่ซับซ้อน
+### Placeholders for DDT
+- Put values in `value/target` using `{{field}}`, e.g., `{{email}}`, `{{phone}}`, `{{coupon}}`.
+- Use with the `-ddt` generate command to resolve as `row.field`.
+- You can also use placeholders inside selectors, e.g., `input[name="{{fieldName}}"]`.
+
+### The `contains` command
+- Provide 1–2 arguments separated by a comma or slash, e.g.:
+  - `button, Apply Coupon`
+  - `button/Apply Coupon`
+
+## Complex test case example
 
 | TestScenario(des) | Test case(IT) | command | value/target | hook      | chaining? | describe | only |
 |-------------------|---------------|---------|--------------|-----------|-----------|----------|------|
-| Login             | User Login    | visit   | /login       | before    |           | ทดสอบล็อกอิน |      |
-| Login             | User Login    | get     | #username    |           |           | ทดสอบล็อกอิน |      |
-| Login             | User Login    | type    | user1        |           | YES       | ทดสอบล็อกอิน |      |
-| Login             | User Login    | get     | #password    |           |           | ทดสอบล็อกอิน |      |
-| Login             | User Login    | type    | pass123      |           | YES       | ทดสอบล็อกอิน |      |
-| Login             | User Login    | click   | #submit      |           | YES       | ทดสอบล็อกอิน |      |
-| Login             | User Login    | should  | url,/home    |           | YES       | ทดสอบล็อกอิน |      |
+| Login             | User Login    | visit   | /login       | before    |           | Login test |      |
+| Login             | User Login    | get     | #username    |           |           | Login test |      |
+| Login             | User Login    | type    | user1        |           | YES       | Login test |      |
+| Login             | User Login    | get     | #password    |           |           | Login test |      |
+| Login             | User Login    | type    | pass123      |           | YES       | Login test |      |
+| Login             | User Login    | click   | #submit      |           | YES       | Login test |      |
+| Login             | User Login    | should  | url,/home    |           | YES       | Login test |      |
 
-## ข้อควรระวัง
+## Caveats
 
-- ต้องใช้ไฟล์ .xlsx เท่านั้น
-- ห้ามเปลี่ยนชื่อ sheet หลัก
-- ห้ามลบคอลัมน์ที่จำเป็น
-- หาก template ผิด format ให้ใช้ `npx chathai --validate`
+- Must use .xlsx files only
+- Do not rename the main sheet
+- Do not remove required columns
+- If the template format is invalid, use `npx chathai --validate`
+- If you use `{{placeholder}}` without enabling `-ddt`, the CLI will warn after generation

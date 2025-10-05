@@ -205,11 +205,11 @@ export default function EcommerceDemo() {
         <h2 style={{ color: 'var(--ifm-color-primary-dark)' }}>Checkout</h2>
         <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} style={{ ...inputStyle }} /><br />
         <input placeholder="Phone" maxLength={10} value={phone} onChange={e => setPhone(e.target.value)} style={{ ...inputStyle }} /><br />
-        <select style={{ ...inputStyle }} value={country} onChange={e => setCountry(e.target.value)}>
-          <option>ไทย</option>
-          <option>DE</option>
-          <option>AT</option>
-          <option>CH</option>
+        <select data-testid="countrySelect" style={{ ...inputStyle }} value={country} onChange={e => setCountry(e.target.value)}>
+          <option value="ไทย">ไทย</option>
+          <option value="DE">DE</option>
+          <option value="AT">AT</option>
+          <option value="CH">CH</option>
         </select>
         <input placeholder="รหัสไปรษณีย์" style={{ ...inputStyle }} /><br />
         <h3 style={{ color: 'var(--ifm-color-primary)' }}>Payment</h3>

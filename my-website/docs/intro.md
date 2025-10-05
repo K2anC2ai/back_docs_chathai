@@ -5,8 +5,8 @@ sidebar_position: 1
 
 # Chathai Framework
 
-Chathai Framework คือเครื่องมือช่วยสร้าง Cypress test script อัตโนมัติจาก Excel template  
-รองรับทั้ง CLI และ UI เหมาะสำหรับ QA, DevOps, Developer ที่ต้องการ workflow ที่รวดเร็วและยืดหยุ่น
+Chathai Framework is a tool that automatically generates Cypress test scripts from an Excel template.  
+It supports both CLI and UI, suitable for QA, DevOps, and Developers who want a fast and flexible workflow.
 
 ## Features
 

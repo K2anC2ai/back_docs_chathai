@@ -1,115 +1,152 @@
 # CLI Reference
 
-Chathai CLI มีคำสั่งหลักดังนี้
+Chathai CLI provides the following primary commands.
 
 ---
 
-## ติดตั้ง UI
+## Install UI
 
 ```bash
 npx chathai install-ui
 ```
-ติดตั้ง Chathai UI (Electron App)  
-หลังติดตั้งสามารถเปิดด้วย `npx chathai open-ui`
+Install the Chathai UI (Electron app).  
+After installation, open it with `npx chathai open-ui`.
 
 ---
 
-## เปิด UI
+## Open UI
 
 ```bash
 npx chathai open-ui
 ```
-เปิด Chathai UI ที่ติดตั้งไว้
+Open the installed Chathai UI.
 
 ---
 
-## สร้าง Cypress Test Script
+## Generate Cypress Test Script
 
 ```bash
 npx chathai generate [excelPath] [outputDir]
 ```
-สร้าง Cypress test script จาก Excel หรือ template folder  
-ตัวอย่าง:
+Generate Cypress test scripts from an Excel file or a template folder.  
+Example:
 ```bash
 npx chathai generate ./xlsxtemplate/chathai-templateV.1.0.0.xlsx ./cypress/e2e
 ```
-- `[excelPath]` : ไฟล์ Excel หรือโฟลเดอร์ template
-- `[outputDir]` : โฟลเดอร์สำหรับไฟล์ที่สร้าง
+- `[excelPath]` : Excel file or template folder
+- `[outputDir]` : Output folder for generated files (if omitted, defaults to `cypress/e2e` or value from `.chathai-config.json`)
+
+### DDT mode (Data-Driven Testing)
+
+```bash
+# Use the fixture named ecommerce_ddt (file at cypress/fixtures/ecommerce_ddt.json)
+npx chathai generate -ddt ecommerce_ddt
+
+# If you don't specify a fixture name
+npx chathai generate -ddt
+# The default ecommerce_ddt will be used (file cypress/fixtures/ecommerce_ddt.json)
+```
+
+Output structure in DDT mode (async alias @rows):
+```js
+describe('Your Scenario', () => {
+  beforeEach(() => {
+    cy.fixture('ecommerce_ddt.json').as('rows');
+  });
+  it('Your Test', function () {
+    cy.get('@rows').then((rows) => {
+      rows.forEach((row) => {
+        // steps using row.*
+      });
+    });
+  });
+});
+```
 
 ---
 
-## กำหนดโฟลเดอร์ output
+## Configure output folder
 
 ```bash
 npx chathai --output-dir [directory]
 ```
-ตั้งค่าโฟลเดอร์ output สำหรับไฟล์ที่ generate
+Set the output folder for generated files.  
+Note: When using `-ddt`, if the argument after the flag is a fixture name, it won't be treated as `outputDir` automatically (to prevent path mix-ups).
 
 ---
 
-## ตรวจสอบโครงสร้าง Excel
+## Validate Excel structure
 
 ```bash
 npx chathai --validate [excelPath]
 ```
-ตรวจสอบว่าไฟล์ Excel มีคอลัมน์ที่จำเป็นครบหรือไม่
+Verify that the Excel file contains all required columns.
 
 ---
 
-## สร้าง Excel Template ใหม่
+## Create a new Excel Template
 
 ```bash
 npx chathai --create-template [templateName.xlsx]
 ```
-สร้าง template Excel ใหม่ในโฟลเดอร์ `xlsxtemplate/`
+Create a new Excel template in the `xlsxtemplate/` folder.
 
 ---
 
-## แสดงรายการ template
+## List templates
 
 ```bash
 npx chathai --list-templates
 ```
-แสดงรายชื่อ template Excel ที่มีในโฟลเดอร์
+Show available Excel templates in the folder.
 
 ---
 
-## กำหนดโฟลเดอร์ template
+## Configure template folder
 
 ```bash
 npx chathai --template-dir [directory]
 ```
-ตั้งค่าโฟลเดอร์ template เริ่มต้น
+Set the default template folder.
 
 ---
 
-## สร้าง HTML Test Report
+## Generate HTML Test Report
 
 ```bash
 npx chathai export-report
 ```
-สร้างรายงานผลการทดสอบในรูปแบบ HTML
+Generate the test report in HTML format.
+
+## Warnings Summary after Generate
+
+After running generate, if potential issues are found, a “Chathai warnings:” section will be printed, such as:
+- Missing required columns (`TestScenario(des)`, `Test case(IT)`, `command`)
+- Found `{{placeholder}}` without enabling `-ddt`
+- Invalid `contains` format (arguments should be separated by comma or slash)
+- Using `chaining?=YES` without a prior chained command
+- Invalid hook name
 
 ---
 
-## แสดงเวอร์ชัน
+## Show version
 
 ```bash
 npx chathai --version
 ```
-หรือ
+or
 ```bash
 npx chathai -v
 ```
 
 ---
 
-## แสดงคู่มือ CLI
+## Show CLI help
 
 ```bash
 npx chathai --help
 ```
-หรือ
+or
 ```bash
 npx chathai -h
 ```

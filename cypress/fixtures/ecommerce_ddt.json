@@ -1,0 +1,4 @@
+[
+  { "email": "a@example.com", "phone": "0800000001", "country": "ไทย", "coupon": "WELCOME10" },
+  { "email": "b@example.com", "phone": "0800000002", "country": "DE",   "coupon": "SPRING15" }
+]
